@@ -1,5 +1,5 @@
 import { errorHandler } from "./error_handler.js";
-import { Category, Product } from "./models.js";
+import { Category, Product, ShippingInfo } from "./models.js";
 import { sendRequest } from "./utils.js";
 
 const groupkey = "LKJPHY96"; // your groupkey here
@@ -117,4 +117,37 @@ export function getSmallThumbUrl(filename) {
   if (!filename) return "";
   const gk = resolveImageGroupKey(filename);
   return `https://sukkergris.onrender.com/images/${gk}/small/${filename}`;
+}
+// FILE: modules/api_service.js  (append at the end)
+
+//--------------------------------------------------------
+export async function getShippingTypes() {
+  const url = `https://sukkergris.onrender.com/logistics/shippingtypes?key=${groupkey}`;
+  try {
+    const data = await sendRequest(url); // [{id, shipping_type, price}, ...]
+    return data.map((row) => {
+      const s = new ShippingInfo();
+      s.setFromApiData(row);
+      return s;
+    });
+  } catch (error) {
+    errorHandler(error);
+  }
+}
+
+//--------------------------------------------------------
+export async function addOrder(orderBody) {
+  const url = `https://sukkergris.onrender.com/webshop/orders?key=${groupkey}`;
+  const cfg = {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(orderBody),
+  };
+  try {
+    const data = await sendRequest(url, cfg);
+    // Server returns created order (e.g., order number, etc.)
+    return data;
+  } catch (error) {
+    errorHandler(error);
+  }
 }

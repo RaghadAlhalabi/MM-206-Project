@@ -63,6 +63,18 @@ export class Product {
 }
 
 //======================================
+export class ShippingInfo {
+  setFromApiData(apiData) {
+    this.id = apiData.id;
+    this.shipping_type = apiData.shipping_type ?? apiData.type ?? "";
+    this.price = Number(apiData.price ?? 0);
+  }
+  get label() {
+    return `${this.shipping_type} (${this.price.toFixed(2)} kr)`;
+  }
+}
+
+//======================================
 export class Category {
   //----------------------
   setFromApiData(apiData) {
