@@ -1,11 +1,18 @@
 
 //-----------------------------------------------------------
+import { showMessage } from "./msg_handler.js";
+
 export function errorHandler(error) {
 
-    // handle errors here, e.g. show a dialog with an easy-to-understand explanation
-    // based on the error type/code.
+    if (error && (error.status === 401 || error.status === 403)) {
+        showMessage("You can only modify products you created.", "error");
+        console.warn("Auth/ownership error", error);
+        return;
+    }
 
-    console.log("Something went wrong: " + error);
+    const message = error && (error.msg || error.message) ? error.msg || error.message : "Something went wrong. Please try again.";
+    showMessage(message, "error");
+    console.error("Something went wrong:", error);
 
 }
 

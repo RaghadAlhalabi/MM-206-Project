@@ -9,16 +9,16 @@ export class Product {
       v === "" || v === null || v === undefined ? null : parseInt(v, 10);
 
     // Core identity / naming
-    this.id = apiData.id ?? null;
-    this.catId = apiData.category_id ?? null;
-    this.categoryName = apiData.category_name ?? apiData.categoryName ?? null;
+  this.id = apiData.id ?? null;
+  this.catId = apiData.category_id ?? apiData.catid ?? null;
+  this.categoryName = apiData.category_name ?? apiData.categoryName ?? null;
 
-    this.name = apiData.name ?? "";
-    this.heading = apiData.heading ?? null; // short headline
-    this.descr = apiData.description ?? "";
+  this.name = apiData.name ?? apiData.heading ?? "";
+  this.heading = apiData.heading ?? apiData.name ?? null; // short headline
+  this.descr = apiData.description ?? apiData.details ?? "";
 
     // Media
-    this.thumb = apiData.thumb ?? "";
+  this.thumb = apiData.thumb ?? apiData.img_file ?? "";
 
     // Pricing / discount (normalize to numbers)
     this.price = toNum(apiData.price) ?? 0;
@@ -45,7 +45,7 @@ export class Product {
     // Flags / misc
     this.reservedMembers = !!apiData.reserved_members;
     this.static = !!apiData.static;
-    this.productNum = apiData.product_num ?? null;
+  this.productNum = apiData.product_num ?? apiData.productno ?? apiData.productNum ?? null;
 
     // Extras (optional)
     this.extra1 = apiData.extra_1 ?? null;
